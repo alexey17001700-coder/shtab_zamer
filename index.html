@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#0f1420">
+<title>📐 Замеры сеток</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">📐 Замеры сеток</div>
+  <button class="icon-btn" id="btnHelp" title="Как пользоваться">❔</button>
+</header>
+
+<main class="wrap">
+
+  <!-- АДРЕС -->
+  <section class="card">
+    <label class="lbl" for="addr">📍 Адрес объекта</label>
+    <input type="text" id="addr" class="inp" placeholder="г. Москва, ул. Ленина, д. 5, кв. 10" autocomplete="off">
+  </section>
+
+  <!-- КОМНАТЫ -->
+  <section id="rooms" class="rooms"></section>
+
+  <!-- ДОБАВИТЬ КОМНАТУ -->
+  <section class="card add-room">
+    <div class="lbl">➕ Добавить помещение</div>
+    <div class="chips" id="roomChips">
+      <button class="chip" data-room="Кухня">Кухня</button>
+      <button class="chip" data-room="Зал">Зал</button>
+      <button class="chip" data-room="Комната 1">Комната 1</button>
+      <button class="chip" data-room="Комната 2">Комната 2</button>
+      <button class="chip" data-room="Комната 3">Комната 3</button>
+      <button class="chip" data-room="Спальня">Спальня</button>
+      <button class="chip" data-room="Балкон">Балкон</button>
+      <button class="chip" data-room="Санузел">Санузел</button>
+    </div>
+    <div class="row">
+      <input type="text" id="customRoom" class="inp" placeholder="Своё название…" autocomplete="off">
+      <button class="btn btn-ghost" id="btnCustomRoom">Добавить</button>
+    </div>
+  </section>
+
+  <div class="spacer"></div>
+</main>
+
+<!-- НИЖНЯЯ ПАНЕЛЬ -->
+<footer class="bottombar">
+  <button class="btn btn-ghost" id="btnClear">🗑 Очистить</button>
+  <button class="btn btn-primary" id="btnSend">📤 Отправить замеры</button>
+</footer>
+
+<!-- МОДАЛКА ПРЕДПРОСМОТРА -->
+<div class="modal" id="modal">
+  <div class="modal-box">
+    <div class="modal-head">
+      <span>Предпросмотр сообщения</span>
+      <button class="icon-btn" id="modalClose">✕</button>
+    </div>
+    <pre class="preview" id="preview"></pre>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" id="btnCopy">📋 Копировать</button>
+      <button class="btn btn-primary" id="btnShare">📲 Поделиться</button>
+    </div>
+    <div class="apps" id="apps">
+      <a class="app-link wa" id="lnkWa" target="_blank" rel="noopener">WhatsApp</a>
+      <a class="app-link tg" id="lnkTg" target="_blank" rel="noopener">Telegram</a>
+      <a class="app-link sms" id="lnkSms">SMS</a>
+      <a class="app-link ml" id="lnkMail">Почта</a>
+    </div>
+  </div>
+</div>
+
+<!-- МОДАЛКА ПОМОЩИ -->
+<div class="modal" id="help">
+  <div class="modal-box">
+    <div class="modal-head">
+      <span>❔ Как пользоваться</span>
+      <button class="icon-btn" id="helpClose">✕</button>
+    </div>
+    <div class="help-body">
+      <p><b>1.</b> Впиши <b>адрес</b> объекта.</p>
+      <p><b>2.</b> Нажми название помещения (Кухня, Зал, Комната 1…) — оно добавится.</p>
+      <p><b>3.</b> Внутри помещения жми <b>«+ Сетка»</b> и вписывай <b>высоту</b> и <b>ширину</b>.</p>
+      <p><b>4.</b> Когда всё готово — жми <b>«📤 Отправить замеры»</b>.</p>
+      <p><b>5.</b> Выбери мессенджер: WhatsApp, Telegram, SMS или Почта. Текст уже будет красиво расписан по комнатам и сеткам.</p>
+      <p class="muted">Данные сохраняются в телефоне автоматически — можно закрыть и вернуться.</p>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
